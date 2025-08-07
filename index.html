@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bitácora del Departamento</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<main class="sheet">
+
+  <!-- FILA 1 -->
+  <div class="title-cell">BITÁCORA DEL DEPARTAMENTO</div>
+  <div class="date-cell">
+    <label for="fecha">FECHA:</label>
+    <input id="fecha" type="date" autocomplete="off" />
+  </div>
+  <div class="sign-cell">
+    <div class="sign-box">
+      <span>REALIZÓ</span>
+      <select>
+        <option value="">N/A</option>
+        <option>Gabriel Pulido</option>
+        <option>Alberto Ponce</option>
+        <option>Roberto López</option>
+        <option>Antonio Delgado</option>
+        <option>Andrés Guerrero</option>
+        <option>Rocío Sánchez</option>
+      </select>
+    </div>
+    <div class="sign-box">
+      <span>REVISÓ</span>
+      <select>
+        <option value="">N/A</option>
+        <option>Gabriel Pulido</option>
+        <option>Alberto Ponce</option>
+        <option>Roberto López</option>
+        <option>Antonio Delgado</option>
+        <option>Andrés Guerrero</option>
+        <option>Rocío Sánchez</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- FILA 2 -->
+  <div class="turno-cell">
+    <span>TURN<span class="o-letter">O</span>:</span>
+    <label class="turno-square"><input type="checkbox" value="1"><span>1</span></label>
+    <label class="turno-square"><input type="checkbox" value="2"><span>2</span></label>
+    <label class="turno-square"><input type="checkbox" value="3"><span>3</span></label>
+  </div>
+
+  <div class="area-cell">
+    <label for="btn-area">ÁREA:</label>
+    <button id="btn-area" class="btn-icon" type="button" aria-label="Seleccionar áreas">📍</button>
+    <div class="chips" id="chips"></div>
+
+    <!-- menú de áreas -->
+    <div class="dropdown" id="dd-area" aria-hidden="true">
+      <!-- IMPORTANTE: nombre exacto requerido -->
+      <label><input type="checkbox" value="T1XXYLAO" id="area-t1xxylao"> T1XXYLAO</label>
+      <label><input type="checkbox" value="T1XX FW"> T1XX FW</label>
+      <label><input type="checkbox" value="PM7 Primarios"> PM7 Primarios</label>
+      <label><input type="checkbox" value="PM7 Secundarios"> PM7 Secundarios</label>
+      <label><input type="checkbox" value="D2UG2-2"> D2UG2-2</label>
+      <div class="dd-actions"><button id="dd-cerrar" class="btn-ghost small" type="button">Cerrar</button></div>
+    </div>
+  </div>
+
+  <!-- FILA 3: CALIDAD -->
+  <section class="quality-cell">
+    <div class="quality-top">
+      <span class="q-title">CALIDAD:</span>
+      <label class="q-item">
+        <input class="q-num" type="number" min="0" inputmode="numeric" placeholder="#">
+        <span class="q-caption">rechazos (cliente)</span>
+      </label>
+      <label class="q-item">
+        <input class="q-num" type="number" min="0" inputmode="numeric" placeholder="#">
+        <span class="q-caption">rechazos (DockAudit)</span>
+      </label>
+    </div>
+    <div class="quality-bottom">
+      <span class="q-comment-label">Comentarios:</span>
+      <div class="q-comment-wrap">
+        <textarea id="q-comment" class="q-comment" rows="1" placeholder="N/A"></textarea>
+        <button id="q-expand" class="q-expand" type="button" aria-label="Expandir">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILA 4: VERIFICACIÓN + MÉTRICAS -->
+  <div class="verif-cell">
+    <label for="verif">ESTACIÓN DE VERIFICACIÓN / GP-12 / CS-1 (Meta 0):</label>
+    <input id="verif" type="text" placeholder="N/A">
+  </div>
+
+  <div class="metrics-cell">
+    <div><span>FALTAS:</span><input type="number" min="0" placeholder="#"></div>
+    <div><span>VAC:</span><input type="number" min="0" placeholder="#"></div>
+    <div><span>PSG:</span><input type="number" min="0" placeholder="#"></div>
+    <div><span>BAJAS:</span><input type="number" min="0" placeholder="#"></div>
+    <div><span>INC:</span><input type="number" min="0" placeholder="#"></div>
+    <div><span>PCG:</span><input type="number" min="0" placeholder="#"></div>
+  </div>
+
+  <!-- FILA 5: SEGURIDAD + PRENSA -->
+  <div class="sec-mach-row">
+
+    <!-- SEGURIDAD -->
+    <section class="sec-block" id="sec-block">
+      <div class="sec-head" id="sec-head">SEGURIDAD</div>
+      <div class="sec-body" id="sec-body">
+        <label>Accidentes:</label>
+        <input type="number" min="0" placeholder="#">
+        <label>Incidentes:</label>
+        <input type="number" min="0" placeholder="#">
+      </div>
+
+      <div class="prod-head" id="prod-head">PRODUCCIÓN</div>
+      <div class="prod-body" id="prod-body">
+        <!-- Placeholder por defecto (cuando T1XXYLAO NO está activa) -->
+        <textarea class="prod-text"
+          placeholder="Seleccione antes una o más áreas para ingresas la cantidad inspeccionada de los números de parte correspondientes."></textarea>
+      </div>
+    </section>
+
+    <!-- PRENSA -->
+    <section class="mach-block">
+      <!-- Cabecera alineada a columnas -->
+      <div class="machine-head">
+        <div class="mh-grid">
+          <div>PRENSA</div>
+          <div>FALLA</div>
+          <div>T.E.</div>
+          <div>T.C.</div>
+          <div>T.M.</div>
+          <div>CORRECCIÓN</div>
+          <div>TÉCNICO</div>
+        </div>
+      </div>
+
+      <div class="machine-body" id="rows-container">
+        <div class="row" data-part="">
+          <!-- PRENSA: una sola línea (input) -->
+          <input class="press-in" type="number" min="0" placeholder="Prensa…">
+          <select class="fail-sel">
+            <option value="">N/A</option>
+            <option>Split</option><option>Machucadas</option><option>Rotas</option>
+          </select>
+          <input class="te-in min-in" type="number" min="0" placeholder="#">
+          <input class="tc-in min-in" type="number" min="0" placeholder="#">
+          <input class="tm-in min-in" type="number" min="0" placeholder="#">
+          <input class="corr-in" type="text" placeholder="Describir corrección…">
+          <select class="tech-sel">
+            <option value="">N/A</option>
+            <option>Carlos</option><option>Felipe</option><option>Sergio</option><option>Luis</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-action" type="button" id="btn-add">Añadir</button>
+        <button class="btn-action" type="button" id="btn-del">Borrar</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- FILA 6: INFORMACIÓN GENERAL -->
+  <div class="info-label">INFORMACIÓN GENERAL</div>
+  <div class="rte" id="rte">
+    <div class="rte-toolbar">
+      <button type="button" data-cmd="bold" title="Negritas (Ctrl+B)">B</button>
+      <button type="button" data-cmd="italic" title="Itálica (Ctrl+I)"><i>I</i></button>
+      <button type="button" data-cmd="underline" title="Subrayado (Ctrl+U)"><u>U</u></button>
+      <span class="sep"></span>
+      <button type="button" data-cmd="insertUnorderedList" title="Lista con viñetas">• Lista</button>
+      <button type="button" data-cmd="insertOrderedList" title="Lista numerada">1. Lista</button>
+      <span class="sep"></span>
+      <button type="button" data-cmd="undo" title="Deshacer">↶</button>
+      <button type="button" data-cmd="redo" title="Rehacer">↷</button>
+      <button type="button" id="btn-clear" title="Quitar formato y borrar">Limpiar</button>
+    </div>
+    <div id="rte-editor" class="rte-editor" contenteditable="true"
+         data-placeholder="Observaciones generales…"></div>
+  </div>
+
+</main>
+
+<!-- Panel flotante de selección de prensas (reutilizable para cualquier fila) -->
+<div id="press-popover" class="press-popover" hidden>
+  <div class="pp-header">
+    <input id="pp-search" type="number" placeholder="Ir a prensa…" />
+    <button id="pp-close" type="button" class="pp-close">×</button>
+  </div>
+  <div class="pp-body">
+    <div class="pp-parts" id="pp-parts"></div>
+    <div class="pp-presses" id="pp-presses"></div>
+  </div>
+</div>
+
+<!-- Modal de confirmación para quitar T1XXYLAO -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-title">¿Quitar área T1XXYLAO?</div>
+    <div class="modal-msg">
+      ¿Estás seguro? Al salir del área se borrarán las <b>prensas</b> y los <b>números de parte de producción</b> correspondientes a esta área.
+    </div>
+    <div class="modal-actions">
+      <button id="m-cancel" class="btn">Cancelar</button>
+      <button id="m-ok" class="btn danger">Sí, continuar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ===== Configuración de partes, tamaños de salida y colores ===== */
+  const PART_CONFIG = {
+    125: { size: 3, color: 'rgba( 20,140,255,0.25)', label: '125' }, // azul
+    126: { size: 3, color: 'rgba(255,235, 60,0.30)', label: '126' }, // amarillo
+    127: { size: 2, color: 'rgba(250, 80, 80,0.30)', label: '127' }, // rojo
+    128: { size: 2, color: 'rgba( 80,210,130,0.30)', label: '128' }, // verde
+    129: { size: 3, color: 'rgba(255,160, 60,0.30)', label: '129' }, // naranja
+    130: { size: 3, color: 'rgba(255,255,255,0.30)', label: '130' }  // blanco
+  };
+  // Últimas prensas vistas en la imagen (por salida)
+  const LAST_BY_PART = {
+    125: [366,369,372,381,384],
+    126: [363,375,378,387,390],
+    127: [392,394,396,398],
+    128: [400,402,404,406],
+    129: [409],
+    130: [412]
+  };
+  const TARGET_AREA = 'T1XXYLAO';
+
+  function pressesForPart(part){
+    const cfg = PART_CONFIG[part];
+    if(!cfg) return [];
+    const outs = LAST_BY_PART[part] || [];
+    const res = [];
+    outs.forEach(L=>{
+      for(let i=0;i<cfg.size;i++) res.push(L - i);
+    });
+    return res;
+  }
+  function findPartByPress(num){
+    for(const k of Object.keys(PART_CONFIG)){
+      const part = Number(k);
+      if(pressesForPart(part).includes(num)) return part;
+    }
+    return null;
+  }
+
+  /* ====== Igualar anchos por “PRODUCCIÓN” ====== */
+  function syncSecurityWidths(){
+    const prodHead = document.getElementById('prod-head');
+    const secHead  = document.getElementById('sec-head');
+    const secBody  = document.getElementById('sec-body');
+    const prodBody = document.getElementById('prod-body');
+    if(!prodHead) return;
+    const base = prodHead.offsetWidth;
+    [secHead, secBody, prodBody].forEach(el => el.style.width = base + 'px');
+    document.getElementById('sec-block').style.width = base + 'px';
+  }
+  window.addEventListener('load',  syncSecurityWidths);
+  window.addEventListener('resize', syncSecurityWidths);
+
+  /* ====== Panel de prensas ====== */
+  let areaActive = false; // T1XXYLAO
+  const pop = document.getElementById('press-popover');
+  const ppParts = document.getElementById('pp-parts');
+  const ppPresses = document.getElementById('pp-presses');
+  const ppSearch = document.getElementById('pp-search');
+  const ppClose  = document.getElementById('pp-close');
+  let currentInput = null; // input .press-in activo
+
+  function openPopover(input){
+    if(!areaActive) return;           // sólo si T1XXYLAO está activa
+    currentInput = input;
+    buildParts();                     // pinta partes y limpia prensas
+    ppPresses.innerHTML = '<div class="pp-empty">Selecciona un No. de parte…</div>';
+    // posición bajo el input
+    const r = input.getBoundingClientRect();
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    const scrollX = window.scrollX || document.documentElement.scrollLeft;
+    pop.style.top = (r.bottom + scrollY + 4) + 'px';
+    pop.style.left = (r.left + scrollX) + 'px';
+    pop.hidden = false;
+    ppSearch.value = '';
+    ppSearch.focus();
+  }
+  function closePopover(){ pop.hidden = true; currentInput = null; }
+
+  function buildParts(){
+    ppParts.innerHTML = '';
+    Object.keys(PART_CONFIG).sort((a,b)=>Number(a)-Number(b)).forEach(k=>{
+      const p = Number(k);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pp-part';
+      btn.textContent = PART_CONFIG[p].label;
+      btn.style.backgroundColor = PART_CONFIG[p].color;
+      btn.onclick = ()=> buildPresses(p);
+      ppParts.appendChild(btn);
+    });
+  }
+  function buildPresses(part){
+    const list = pressesForPart(part);
+    ppPresses.innerHTML = '';
+    list.forEach(n=>{
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pp-press';
+      b.textContent = String(n);
+      b.style.backgroundColor = PART_CONFIG[part].color;
+      b.onclick = ()=> applyPressSelection(part, n);
+      ppPresses.appendChild(b);
+    });
+  }
+  function applyPressSelection(part, press){
+    if(!currentInput) return;
+    currentInput.value = String(press);
+    const row = currentInput.closest('.row');
+    row.dataset.part = String(part);
+    row.style.background = PART_CONFIG[part].color;
+    closePopover();
+  }
+  // Búsqueda directa por número en la cabecera del panel
+  ppSearch.addEventListener('change', ()=>{
+    const v = Number(ppSearch.value);
+    if(!v) return;
+    const part = findPartByPress(v);
+    if(part){
+      applyPressSelection(part, v);
+    }
+  });
+  ppClose.addEventListener('click', closePopover);
+  document.addEventListener('click', (e)=>{
+    if(!pop.hidden && !pop.contains(e.target) && !e.target.classList.contains('press-in')){
+      closePopover();
+    }
+  });
+
+  /* ====== Filas PRENSA: selección y CRUD ====== */
+  const rowsContainer = document.getElementById('rows-container');
+
+  // abrir popover al enfocar/clic en input .press-in
+  rowsContainer.addEventListener('focusin', (e)=>{
+    const inPress = e.target.closest('.press-in');
+    if(inPress) openPopover(inPress);
+  });
+  rowsContainer.addEventListener('click', (e)=>{
+    // seleccionar fila sólo si clic fuera de controles
+    if(e.target.closest('input,select,button')) return;
+    const row = e.target.closest('.row'); if(!row) return;
+    row.classList.toggle('selected');
+  });
+
+  function addRow(){
+    const tmpl = rowsContainer.querySelector('.row').cloneNode(true);
+    tmpl.classList.remove('selected');
+    tmpl.dataset.part = '';
+    tmpl.style.background = '';
+    tmpl.querySelectorAll('input').forEach(i=>i.value='');
+    tmpl.querySelectorAll('select').forEach(s=>s.value='');
+    rowsContainer.appendChild(tmpl);
+    reserve15Rows();
+  }
+  function deleteSelectedRows(){
+    const sel = rowsContainer.querySelectorAll('.row.selected');
+    if(sel.length === 0) return;
+    sel.forEach(r=>r.remove());
+    if(rowsContainer.querySelectorAll('.row').length === 0) addRow();
+    reserve15Rows();
+  }
+  document.getElementById('btn-add').onclick = addRow;
+  document.getElementById('btn-del').onclick = deleteSelectedRows;
+
+  function reserve15Rows(){
+    const body = rowsContainer;
+    const row  = body.querySelector('.row');
+    if(!row) return;
+    const rowH = row.getBoundingClientRect().height;
+    const gap  = parseFloat(getComputedStyle(body).rowGap || '0') || 0;
+    body.style.height = (rowH*15 + gap*14) + 'px';
+    body.style.maxHeight = body.style.height;
+  }
+  window.addEventListener('load', reserve15Rows);
+  window.addEventListener('resize', reserve15Rows);
+
+  /* ====== Producción: UI dinámica según T1XXYLAO ====== */
+  const prodBody = document.getElementById('prod-body');
+  function mountProductionUI(){
+    prodBody.innerHTML = '';
+    const grid = document.createElement('div');
+    grid.className = 'prod-grid';
+    Object.keys(PART_CONFIG).sort((a,b)=>Number(a)-Number(b)).forEach(k=>{
+      const p = Number(k);
+      const row = document.createElement('div');
+      row.className = 'prod-row';
+      row.style.backgroundColor = PART_CONFIG[p].color;
+      row.innerHTML = `
+        <span class="prod-chip">${p}</span>
+        <input class="prod-in" type="number" min="0" placeholder="#">
+      `;
+      grid.appendChild(row);
+    });
+    prodBody.appendChild(grid);
+  }
+  function mountProductionPlaceholder(){
+    prodBody.innerHTML = `
+      <textarea class="prod-text"
+        placeholder="Seleccione antes una o más áreas para ingresas la cantidad inspeccionada de los números de parte correspondientes."></textarea>
+    `;
+  }
+  // limpiar datos de prensas y producción
+  function clearAreaData(){
+    // prensas
+    rowsContainer.querySelectorAll('.row').forEach(r=>{
+      r.dataset.part = ''; r.style.background = '';
+      r.querySelector('.press-in').value = '';
+    });
+    // producción
+    const ins = prodBody.querySelectorAll('.prod-in');
+    ins.forEach(i=> i.value = '');
+  }
+  function hasAreaData(){
+    const anyPress = Array.from(rowsContainer.querySelectorAll('.press-in'))
+      .some(i=> i.value && i.value.trim() !== '');
+    const anyProd = Array.from(prodBody.querySelectorAll('.prod-in'))
+      .some(i=> i.value && i.value.trim() !== '');
+    return anyPress || anyProd;
+  }
+
+  /* ====== Selector de ÁREAS: chips y lógica T1XXYLAO ====== */
+  const btnArea  = document.getElementById('btn-area');
+  const ddArea   = document.getElementById('dd-area');
+  const chipsBox = document.getElementById('chips');
+  const areaCell = document.querySelector('.area-cell');
+  const cbTarget = document.getElementById('area-t1xxylao');
+
+  function renderChips(){
+    chipsBox.innerHTML = '';
+    ddArea.querySelectorAll('input[type="checkbox"]').forEach(cb=>{
+      if(cb.checked){
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        const [pre, ...rest] = cb.value.split(' ');
+        chip.innerHTML = `<span class="line1">${pre}</span><span class="line2">${rest.join(' ')}</span>`;
+        chip.onclick = ()=>{ cb.checked = false; handleAreaToggle(cb); renderChips(); };
+        chipsBox.appendChild(chip);
+      }
+    });
+  }
+
+  function handleAreaToggle(changedCb){
+    const wasActive = areaActive;
+    areaActive = !!cbTarget.checked;
+
+    // Activación: montar UI de producción (y habilitar popover implícitamente)
+    if(!wasActive && areaActive){
+      mountProductionUI();
+      return;
+    }
+    // Desactivación: si hay datos -> modal de confirmación
+    if(wasActive && !areaActive){
+      if(hasAreaData()){
+        // revertir momentáneamente hasta confirmar
+        cbTarget.checked = true;
+        areaActive = true;
+        showModal(() => { // onConfirm
+          cbTarget.checked = false;
+          areaActive = false;
+          clearAreaData();
+          mountProductionPlaceholder();
+          renderChips();
+        }, () => { // onCancel
+          // nada: se mantiene activa
+        });
+      } else {
+        // sin datos -> simplemente desmontar UI
+        mountProductionPlaceholder();
+      }
+    }
+  }
+
+  btnArea.onclick = e=>{
+    e.stopPropagation();
+    ddArea.classList.toggle('open');
+    ddArea.setAttribute('aria-hidden', !ddArea.classList.contains('open'));
+  };
+  ddArea.addEventListener('change', (e)=>{
+    if(e.target.matches('input[type="checkbox"]')){
+      handleAreaToggle(e.target);
+      renderChips();
+    }
+  });
+  document.getElementById('dd-cerrar').onclick = ()=>{
+    ddArea.classList.remove('open');
+    ddArea.setAttribute('aria-hidden','true');
+  };
+  document.addEventListener('click', e=>{
+    if(!areaCell.contains(e.target)){
+      ddArea.classList.remove('open');
+      ddArea.setAttribute('aria-hidden','true');
+    }
+  });
+
+  renderChips(); // inicial
+  mountProductionPlaceholder(); // inicio sin área seleccionada
+
+  /* ====== Modal ====== */
+  const modal = document.getElementById('modal');
+  const mCancel = document.getElementById('m-cancel');
+  const mOk = document.getElementById('m-ok');
+  let modalResolve = {ok: null, cancel: null};
+
+  function showModal(onOk, onCancel){
+    modal.hidden = false;
+    modalResolve.ok = onOk;
+    modalResolve.cancel = onCancel;
+  }
+  function hideModal(){ modal.hidden = true; }
+
+  mCancel.addEventListener('click', ()=>{ hideModal(); modalResolve.cancel && modalResolve.cancel(); });
+  mOk.addEventListener('click', ()=>{ hideModal(); modalResolve.ok && modalResolve.ok(); });
+
+  /* ====== Editor enriquecido ====== */
+  const editor = document.getElementById('rte-editor');
+  document.querySelectorAll('.rte-toolbar [data-cmd]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.execCommand(btn.dataset.cmd, false, null); editor.focus();
+    });
+  });
+  document.getElementById('btn-clear').addEventListener('click', ()=>{
+    editor.innerHTML = ""; editor.classList.add('empty'); editor.focus();
+  });
+  function toggleRtePlaceholder(){
+    editor.classList.toggle('empty', editor.textContent.trim().length === 0);
+  }
+  editor.addEventListener('input', toggleRtePlaceholder);
+  editor.addEventListener('blur',  toggleRtePlaceholder);
+  editor.addEventListener('focus', toggleRtePlaceholder);
+  toggleRtePlaceholder();
+
+  // Abrir date-picker nativo
+  document.getElementById('fecha').addEventListener('click', e=>{
+    if (typeof e.target.showPicker === 'function') e.target.showPicker();
+  });
+</script>
+</body>
+</html>
